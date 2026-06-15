@@ -1,0 +1,27 @@
+from django.contrib import admin
+from .models import Profesor
+from django.utils.html import format_html
+
+@admin.register(Profesor)
+class ProfesorAdmin(admin.ModelAdmin):
+    list_display = (
+        'miniatura',
+        'usuario',
+        'especialidad',
+        'telefono',
+    )
+    search_fields = (
+        'usuario__username',
+        'usuario__first_name',
+        'usuario__last_name',
+        'especialidad',
+    )
+
+    def miniatura(self, obj):
+        if obj.foto:
+            return format_html(
+                '<img src="{}" width="50"/>',
+                obj.foto.url
+            )
+        return "-"
+    miniatura.short_description = "Foto"
